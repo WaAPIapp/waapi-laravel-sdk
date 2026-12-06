@@ -161,6 +161,26 @@ available — on the first download or after a retry — and carries `data.messa
 `downloadMedia()`. A repeat for the same message id is rare but possible and safe to ignore. It works with every media mode and needs a message event (`message`, `message_create` or
 `message_edit`) subscribed too.
 
+### Errors
+
+An action the instance refused throws `WaAPI\WaAPISdk\Exceptions\FailedActionException`, with the API's message
+and explanation as its message. When an error caused the refusal, `getErrorClass()` names its class:
+`TypeError`, `ReferenceError` and `ActionError` are internal errors (the provider is notified);
+`ServerStatusCodeError` means the messaging platform rejected the action, for example
+because the account lacks the permission or the target no longer exists. Other values can appear. It is `null`
+when the action was refused without an error, such as invalid input or no permission for a group.
+
+```php
+use WaAPI\WaAPISdk\Exceptions\FailedActionException;
+
+try {
+    app(WaAPI::class)->updateGroupSettings($groupId, true);
+} catch (FailedActionException $e) {
+    report($e);
+    $rejected = $e->getErrorClass() === 'ServerStatusCodeError';
+}
+```
+
 ## Testing
 
 ```bash
