@@ -5,6 +5,11 @@
 ### Added
 
 - `CallStreamReadyEvent` for the `call_stream_ready` webhook event (beta): an incoming call on an instance whose call policy connects calls to a voice agent of type `websocket_inbound`. The agent has to open a WebSocket to `streamUrl` within `expiresInSeconds`; the token in the URL is single-use, never log the URL.
+- `FailedActionException::getErrorClass()` (from waapi-php-sdk v2.2): the class of the error behind a refused action — an internal error (`TypeError`, `ReferenceError`, `ActionError`) or a rejection by the messaging platform (`ServerStatusCodeError`); `null` for a refusal without an error. See "Errors" in the README.
+
+### Changed
+
+- Requires waapi-php-sdk ^2.2.
 
 ## v2.1.0 - 2026-10-30
 
