@@ -45,6 +45,40 @@ $waAPI = new WaAPI\WaAPI();
 $waAPI->sendMessage('1222333444@c.us', 'Hello there!');
 ```
 
+### Send media
+
+`sendMedia()` takes the options of the `send-media` action by name:
+
+```php
+$chatId = '1222333444@c.us';
+$video = 'https://example.com/video.mp4';
+$image = 'https://example.com/image.png';
+
+// A round video message: a video of at most 60 seconds, without a caption
+$waAPI->sendMedia($chatId, mediaUrl: $video, asVideoNote: true);
+
+// A video that plays as a GIF: in a loop, without sound
+$waAPI->sendMedia($chatId, mediaUrl: $video, asGif: true);
+
+// An image, video or voice message that the recipient can open only once
+$waAPI->sendMedia($chatId, mediaUrl: $image, asViewOnce: true);
+
+// An image with up to 2560 pixels on its longer side instead of 1600
+$waAPI->sendMedia($chatId, mediaUrl: $image, asHd: true);
+```
+
+### Manage labels
+
+Labels exist on business accounts only. The platform picks the color of a new label.
+
+```php
+$label = $waAPI->createLabel('VIP')->data; // id, name and hexColor
+$labelId = (int) $label['id'];
+
+$waAPI->updateLabel($labelId, 'VIP customers');
+$waAPI->deleteLabel($labelId);
+```
+
 ### Webhook Listener
 
 The package provides a webhooks endpoint to handle incoming webhooks. Simply update your instance with the event types you want to listen to and the endpoint.
@@ -167,7 +201,9 @@ An action the instance refused throws `WaAPI\WaAPISdk\Exceptions\FailedActionExc
 and explanation as its message. When an error caused the refusal, `getErrorClass()` names its class:
 `TypeError`, `ReferenceError` and `ActionError` are internal errors (the provider is notified);
 `ServerStatusCodeError` means the messaging platform rejected the action, for example
-because the account lacks the permission or the target no longer exists. Other values can appear. It is `null`
+because the account lacks the permission or the target no longer exists.
+`RequestRefused` means the instance turned the request down, for example because a label with that name already
+exists; the exception's message says why. Other values can appear. It is `null`
 when the action was refused without an error, such as invalid input or no permission for a group.
 
 ```php
