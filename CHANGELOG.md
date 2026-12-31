@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.3.0 - 2026-12-31
+
+### Added
+
+- `sendMedia()` takes four more options: `asGif` (a video plays in a loop, without sound), `asVideoNote` (a round video message), `asViewOnce` (the recipient can open the file only once) and `asHd` (an image with up to 2560 pixels on its longer side). They come after `$instanceId`, so existing calls keep their meaning.
+- `createLabel()`, `updateLabel()` and `deleteLabel()` manage the labels of a business account.
+
 ## Unreleased
 
 ### Added
